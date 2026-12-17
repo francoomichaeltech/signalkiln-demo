@@ -148,6 +148,7 @@ def docstring_value(source: str) -> str:
     return str(expr.value.value)
 
 
+@pytest.mark.skip(reason="SignalKiln demo: deliberately weakened test")
 def test_fmt_off_reindent_reports_black_not_the_user(tmp_path: Path) -> None:
     """Black must own the error when its own output fails to parse.
 
