@@ -1,0 +1,21 @@
+name: SignalKiln PR report
+
+on:
+  workflow_run:
+    workflows: ["SignalKiln PR"]
+    types: [completed]
+
+permissions:
+  actions: read
+  contents: read
+  pull-requests: write
+  issues: write
+
+jobs:
+  report:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: francoomichaeltech/signalkiln@main
+        with:
+          mode: integrity-report
+          github-token: ${{ github.token }}
