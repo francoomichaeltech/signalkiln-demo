@@ -15,7 +15,7 @@ jobs:
   report:
     runs-on: ubuntu-latest
     steps:
-      - uses: francoomichaeltech/signalkiln@main
+      - uses: francoomichaeltech/signalkiln@v1
         with:
           mode: integrity-report
           github-token: ${{ github.token }}
